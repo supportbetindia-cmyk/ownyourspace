@@ -1,16 +1,14 @@
 "use client";
 
-import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
-import { CheckCircle2, Lock, Phone } from "lucide-react";
+import { CheckCircle2, Phone } from "lucide-react";
 
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
 import { submitInquiry, type InquiryActionState } from "./actions";
-import { TruecallerEnquiry } from "./truecaller";
 
 const FIELD_LABEL = "micro block text-muted-foreground mb-1.5";
 
@@ -29,8 +27,6 @@ export function EnquiryForm({
   defaults,
 }: {
   propertyId: number;
-  signedIn: boolean;
-  signInHref: string;
   defaults: { name: string; phone: string; email: string };
 }) {
   const [state, formAction] = useActionState<InquiryActionState, FormData>(submitInquiry, {});

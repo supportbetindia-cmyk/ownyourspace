@@ -62,13 +62,6 @@ export const propertyStatusEnum = pgEnum("property_status", [
   "rented",
 ]);
 
-export const verificationStatusEnum = pgEnum("verification_status", [
-  "pending",
-  "verified",
-  "rejected",
-  "failed",
-]);
-
 export const inquiryStatusEnum = pgEnum("inquiry_status", [
   "new",
   "contacted",
@@ -353,36 +346,6 @@ export const inquiries = pgTable(
     index("idx_inquiries_status").on(t.status, t.createdAt.desc()),
     index("idx_inquiries_created").on(t.createdAt.desc()),
   ],
-);
-
-/* -------------------------------------------------------------------------- */
-/* phone_verifications — Truecaller one-tap                                   */
-/*                                                                            */
-/* A visitor taps "Verify with Truecaller", we mint a nonce, and Truecaller   */
-/* posts an access token back to our callback. The phone number is written    */
-/* here only after our server fetches the profile from Truecaller directly —  */
-/* it never comes from the browser.                                           */
-/* -------------------------------------------------------------------------- */
-
-export const phoneVerifications = pgTable(
-  "phone_verifications",
-  {
-    id: serial("id").primaryKey(),
-    nonce: text("nonce").notNull().unique(),
-    status: verificationStatusEnum("status").default("pending").notNull(),
-
-    phone: varchar("phone", { length: 15 }),
-    firstName: text("first_name"),
-    lastName: text("last_name"),
-
-    // Set once the verification has been turned into an enquiry, so a single
-    // tap cannot be replayed into many leads.
-    consumedAt: timestamp("consumed_at", { withTimezone: true }),
-
-    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
-    verifiedAt: timestamp("verified_at", { withTimezone: true }),
-  },
-  (t) => [index("idx_phone_verifications_created").on(t.createdAt.desc())],
 );
 
 /* -------------------------------------------------------------------------- */

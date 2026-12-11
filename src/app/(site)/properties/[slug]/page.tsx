@@ -419,8 +419,6 @@ export default async function PropertyDetailPage({ params }: PageProps<"/propert
             <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
               <EnquiryForm
                 propertyId={property.id}
-                signedIn={Boolean(user)}
-                signInHref={`/sign-in?redirect_url=/properties/${property.slug}`}
                 defaults={{
                   name: user?.fullName ?? "",
                   phone: user?.phone ?? "",

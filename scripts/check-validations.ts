@@ -7,7 +7,6 @@
  * cross-field rules or the FormData coercion break.
  */
 import { propertySchema, slugify } from "../src/lib/validations/property";
-import { isTruecallerEndpoint, normalisePhone } from "../src/lib/truecaller";
 
 let failures = 0;
 
@@ -124,33 +123,6 @@ check("slug is url-safe", slugify("Sector 63") === "sector-63");
 check("distinct sectors stay distinct", slugify("Sector 63") !== slugify("Sector 62"));
 check("numerals survive", slugify("Knowledge Park V") === "knowledge-park-v");
 check("punctuation is stripped", slugify("Sector 63, Noida!") === "sector-63-noida");
-
-// --- Truecaller callback guards -------------------------------------------
-// /api/truecaller/callback is public and unauthenticated. These two functions
-// are the only thing between an attacker and a forged "verified" lead, so they
-// get the most adversarial cases in this file.
-console.log("\ntruecaller callback guards\n");
-
-check(
-  "accepts a real Truecaller profile host",
-  isTruecallerEndpoint("https://profile4-noneu.truecaller.com/v1/default"),
-);
-check("accepts the apex domain", isTruecallerEndpoint("https://truecaller.com/v1"));
-check("rejects an attacker host", !isTruecallerEndpoint("https://evil.example.com/v1"));
-check(
-  "rejects a lookalike suffix",
-  !isTruecallerEndpoint("https://truecaller.com.evil.example.com/v1"),
-);
-check("rejects a prefix trick", !isTruecallerEndpoint("https://nottruecaller.com/v1"));
-check("rejects plain http", !isTruecallerEndpoint("http://profile4-noneu.truecaller.com/v1"));
-check("rejects junk", !isTruecallerEndpoint("not a url"));
-
-check("strips +91", normalisePhone("+919812345678") === "9812345678");
-check("strips spaces and dashes", normalisePhone("+91 98123-45678") === "9812345678");
-check("accepts a bare 10-digit", normalisePhone("9812345678") === "9812345678");
-check("rejects a landline", normalisePhone("+911123456789") === null);
-check("rejects too few digits", normalisePhone("98123") === null);
-check("rejects a non-string", normalisePhone(12345) === null);
 
 console.log(failures ? `\n${failures} check(s) failed.` : "\nAll checks passed.");
 process.exit(failures ? 1 : 0);

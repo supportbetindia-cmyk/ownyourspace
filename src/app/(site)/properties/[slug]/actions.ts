@@ -4,8 +4,7 @@ import { revalidatePath } from "next/cache";
 import { and, eq, gt } from "drizzle-orm";
 
 import { db } from "@/db";
-import { inquiries, phoneVerifications, properties } from "@/db/schema";
-import { getCurrentDbUser } from "@/lib/auth";
+import { inquiries, properties } from "@/db/schema";
 import { inquirySchema, type InquiryFieldErrors } from "@/lib/validations/inquiry";
 
 export type InquiryActionState = {
@@ -62,64 +61,6 @@ export async function submitInquiry(
     email: parsed.data.email,
     message: parsed.data.message || null,
   });
-
-  revalidatePath("/admin");
-  revalidatePath("/admin/inquiries");
-
-  return { sent: true };
-}
-
-
-export async function submitVerifiedInquiry(
-  _previous: InquiryActionState,
-  formData: FormData,
-): Promise<InquiryActionState> {
-  const nonce = String(formData.get("nonce") ?? "");
-  const propertyId = Number(formData.get("propertyId"));
-  const message = String(formData.get("message") ?? "").trim().slice(0, 1000);
-
-  if (!nonce || !Number.isInteger(propertyId) || propertyId <= 0) {
-    return { message: "Something went wrong. Please try again." };
-  }
-
-  const [verification] = await db
-    .select()
-    .from(phoneVerifications)
-    .where(eq(phoneVerifications.nonce, nonce))
-    .limit(1);
-
-  if (!verification || verification.status !== "verified" || !verification.phone) {
-    return { message: "We couldn't confirm your number. Please try again." };
-  }
-
-  // One tap, one lead — a replayed nonce must not create a second enquiry.
-  if (verification.consumedAt) {
-    return { sent: true, message: "We already have your details — we'll call you shortly." };
-  }
-
-  const [property] = await db
-    .select({ id: properties.id })
-    .from(properties)
-    .where(and(eq(properties.id, propertyId), eq(properties.isPublished, true)))
-    .limit(1);
-
-  if (!property) return { message: "This listing is no longer available." };
-
-  const name = [verification.firstName, verification.lastName].filter(Boolean).join(" ").trim();
-
-  await db.insert(inquiries).values({
-    propertyId: property.id,
-    userId: null,
-    name: name || "Truecaller visitor",
-    phone: verification.phone,
-    email: null,
-    message: message || null,
-  });
-
-  await db
-    .update(phoneVerifications)
-    .set({ consumedAt: new Date() })
-    .where(eq(phoneVerifications.id, verification.id));
 
   revalidatePath("/admin");
   revalidatePath("/admin/inquiries");

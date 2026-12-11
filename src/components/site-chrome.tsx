@@ -135,8 +135,8 @@ export function SiteFooter() {
   return (
     <footer className="bg-[#0a0a0a] text-ink-300">
       <div className="mx-auto max-w-[1240px] px-5 pt-16 sm:px-8">
-        <div className="grid gap-12 pb-14 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.4fr]">
-          <div>
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 pb-14 md:grid-cols-2 md:gap-12 lg:grid-cols-[1.6fr_1fr_1fr_1.4fr]">
+          <div className="col-span-2 md:col-span-1">
             <Logo imgClassName="h-14" />
             <p className="mt-5 max-w-[34ch] text-sm leading-relaxed">
               Commercial office space to let across Noida and Greater Noida. Every floor on this
@@ -195,7 +195,7 @@ export function SiteFooter() {
             </Link>
           </nav>
 
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <strong className="micro mb-3 block text-white">Talk to us</strong>
             <p className="text-sm leading-relaxed">
               Send a brief — seats, budget and move-in date — and we will reply with a shortlist.

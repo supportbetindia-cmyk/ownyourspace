@@ -52,7 +52,7 @@ function Logo({ imgClassName = "h-10" }: { imgClassName?: string }) {
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
       {/* Utility strip — a broker's phone number is the most-wanted link here. */}
       <div className="hidden border-b border-border bg-white/[0.02] lg:block">
         <div className="mx-auto flex max-w-[1240px] items-center justify-between px-8 py-1.5 text-xs text-muted-foreground">

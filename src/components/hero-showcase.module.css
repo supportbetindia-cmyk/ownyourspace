@@ -14,6 +14,40 @@
   outline-offset: 6px;
 }
 
+/* Mount entrance — replaces framer-motion variants. `backwards` keeps each item
+   hidden through its delay, then reverts to base (visible, no transform) so
+   :hover transforms work afterwards. */
+.item {
+  animation: hero-item 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes hero-item {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Scroll cue — replaces framer's repeating animate. */
+.cue {
+  transform-origin: top;
+  animation: hero-cue 1.8s ease-in-out 3;
+}
+@keyframes hero-cue {
+  0%,
+  100% {
+    transform: scaleY(0.5);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
 @media (max-width: 767px) {
   .hero {
     --hero-travel: 4%;
@@ -25,5 +59,13 @@
   .hero [style] {
     transform: none !important;
     opacity: 1 !important;
+  }
+  .item,
+  .cue {
+    animation: none;
+  }
+  .cue {
+    transform: none;
+    opacity: 1;
   }
 }

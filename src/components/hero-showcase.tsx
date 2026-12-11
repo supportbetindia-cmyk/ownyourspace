@@ -154,18 +154,18 @@ export function HeroShowcase({
               area, furnishing and amenities.
             </p>
             <div
-              className={`${styles.item} mt-8 flex flex-wrap items-center gap-4`}
+              className={`${styles.item} mt-8 flex items-center gap-3 sm:gap-4`}
               style={{ animationDelay: "0.42s" }}
             >
               <Link
                 href={browseHref}
-                className={`${styles.cta} inline-flex items-center gap-2.5 rounded-sm bg-[#ff6b1a] px-7 py-4 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-[#e85d10] active:scale-95 motion-reduce:transform-none`}
+                className={`${styles.cta} inline-flex items-center gap-2 whitespace-nowrap rounded-sm bg-[#ff6b1a] px-3 py-4 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-[#e85d10] active:scale-95 motion-reduce:transform-none sm:gap-2.5 sm:px-7`}
               >
                 Find an Office <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/properties"
-                className={`${styles.cta} inline-flex items-center gap-2.5 rounded-sm border border-white/25 bg-white/10 px-7 py-4 text-sm font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/20 active:scale-95 motion-reduce:transform-none`}
+                className={`${styles.cta} inline-flex items-center gap-2 whitespace-nowrap rounded-sm border border-white/25 bg-white/10 px-3 py-4 text-sm font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/20 active:scale-95 motion-reduce:transform-none sm:gap-2.5 sm:px-7`}
               >
                 View Office Spaces
               </Link>

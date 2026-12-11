@@ -1,0 +1,569 @@
+@import "tailwindcss";
+@import "@clerk/ui/themes/shadcn.css";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-geist-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Brand scale, used directly as text-ink-600 / bg-ink-50 etc. */
+  --color-ink-50: #f3f6fa;
+  --color-ink-100: #e6ecf4;
+  --color-ink-200: #cbd8e8;
+  --color-ink-300: #9fb4d0;
+  --color-ink-400: #6c86ab;
+  --color-ink-500: #47618a;
+  --color-ink-600: #2e4a73;
+  --color-ink-700: #1d3559;
+  --color-ink-800: #132541;
+  --color-ink-900: #0b1728;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+  Corporate-clean palette: white paper, one blue, cool slate text. These are
+  the shadcn tokens, so Button / Card / Badge / Input all inherit the brand
+  without a per-component override anywhere.
+*/
+:root {
+  --background: #ffffff;
+  --foreground: #0f2544;
+  --card: #ffffff;
+  --card-foreground: #0f2544;
+  --popover: #ffffff;
+  --popover-foreground: #0f2544;
+  --primary: #1857b8;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f6fa;
+  --secondary-foreground: #0f2544;
+  --muted: #f3f6fa;
+  --muted-foreground: #5d6b7f;
+  --accent: #e6ecf4;
+  --accent-foreground: #0f2544;
+  --destructive: #c0392b;
+  --border: #e3e9f1;
+  --input: #dbe3ee;
+  --ring: #1857b8;
+  --chart-1: #1857b8;
+  --chart-2: #4a82d8;
+  --chart-3: #86a9e0;
+  --chart-4: #b9cdeb;
+  --chart-5: #dde7f5;
+  --radius: 0.5rem;
+  --sidebar: #f8fafc;
+  --sidebar-foreground: #0f2544;
+  --sidebar-primary: #1857b8;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e6ecf4;
+  --sidebar-accent-foreground: #0f2544;
+  --sidebar-border: #e3e9f1;
+  --sidebar-ring: #1857b8;
+}
+
+/*
+  Black + orange theme for the public site. Applied via a `dark` class on each
+  public <main>, so every shadcn token-based component (Card, Badge, Input,
+  Accordion, Button) turns dark automatically. The admin panel stays on the
+  light :root tokens above.
+*/
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --card: #141414;
+  --card-foreground: #ededed;
+  --popover: #141414;
+  --popover-foreground: #ededed;
+  --primary: #ff6b1a;
+  --primary-foreground: #ffffff;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ededed;
+  --muted: #161616;
+  --muted-foreground: #a1a1a1;
+  --accent: #1f1f1f;
+  --accent-foreground: #ffffff;
+  --destructive: #ef5350;
+  --border: #272727;
+  --input: #2b2b2b;
+  --ring: #ff6b1a;
+  --chart-1: #ff6b1a;
+  --chart-2: #ff8f4d;
+  --chart-3: #d4d4d4;
+  --chart-4: #6b6b6b;
+  --chart-5: #3a3a3a;
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #ededed;
+  --sidebar-primary: #ff6b1a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1f1f1f;
+  --sidebar-accent-foreground: #ededed;
+  --sidebar-border: #272727;
+  --sidebar-ring: #ff6b1a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  /* Craft details: branded text selection + a slim, on-theme scrollbar. */
+  ::selection {
+    background: #ff6b1a;
+    color: #0a0a0a;
+  }
+  .dark ::selection {
+    background: #ff6b1a;
+    color: #0a0a0a;
+  }
+  .dark {
+    scrollbar-color: #2c2c2c transparent;
+    scrollbar-width: thin;
+  }
+  .dark ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: #2c2c2c;
+    border: 2px solid #0a0a0a;
+    border-radius: 999px;
+  }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: #3d3d3d;
+  }
+}
+
+@layer components {
+  /*
+    Figures are the content on a leasing site, so they get tabular numerals —
+    rents and areas line up column-to-column instead of wobbling. Tabular sans
+    rather than mono: Geist Mono centres its comma in a full cell, which turns
+    "9,392" into something that reads as "9 , 392".
+  */
+  .figure {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  /* Animated underline that draws in on hover (nav + inline links). */
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 0;
+    background: currentColor;
+    transition: width 0.32s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  .link-underline:hover::after,
+  .link-underline[aria-current="page"]::after {
+    width: 100%;
+  }
+
+  /* Heavy condensed display face for the showcase hero. */
+  .font-display {
+    font-family: var(--font-display), "Arial Narrow", system-ui, sans-serif;
+  }
+
+  /* Film-grain overlay for depth — sits above surfaces, below nothing legible. */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Slow cinematic push on the hero photo. Both image copies share it so they
+     stay pixel-aligned (the depth trick depends on that). */
+  .hero-zoom {
+    animation: hero-zoom 26s ease-in-out infinite alternate;
+    transform-origin: 68% 45%;
+  }
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.07);
+    }
+  }
+  .scroll-bob {
+    animation: scroll-bob 1.8s ease-in-out infinite;
+  }
+  @keyframes scroll-bob {
+    0%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.35;
+    }
+    50% {
+      transform: translateY(7px);
+      opacity: 1;
+    }
+  }
+
+  /* ---- Hero 2 (/hero2) cinema clone ---- */
+  .hero2-title {
+    font-size: clamp(2rem, 10.2vw, 9.5rem);
+    white-space: nowrap;
+    background: linear-gradient(
+      180deg,
+      #fbfbfb 0%,
+      #d6d6d6 32%,
+      #8c8c8c 54%,
+      #c8c8c8 70%,
+      #f0f0f0 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.5));
+  }
+  .hero2-frame {
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .hero2-frame::before,
+  .hero2-frame::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: 15px;
+    background: rgba(255, 255, 255, 0.4);
+  }
+  .hero2-frame::before {
+    left: 0;
+  }
+  .hero2-frame::after {
+    right: 0;
+  }
+  .hero2-bracket {
+    position: absolute;
+    inset: -3px -6px;
+  }
+  .hero2-bracket::before,
+  .hero2-bracket::after {
+    content: "";
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border-color: rgba(255, 255, 255, 0.65);
+  }
+  .hero2-bracket::before {
+    top: 0;
+    left: 0;
+    border-top: 2px solid;
+    border-left: 2px solid;
+  }
+  .hero2-bracket::after {
+    bottom: 0;
+    right: 0;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+  }
+
+  /* Infinite marquee (trust strip). */
+  .marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 32s linear infinite;
+  }
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .group\/marquee:hover .marquee {
+    animation-play-state: paused;
+  }
+
+  /* Gradient hairline that lights up orange on hover (cards). */
+  .edge-glow {
+    position: relative;
+  }
+  .edge-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, #ff6b1a55, transparent 40%, transparent 60%, #ff6b1a33);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+  }
+  .edge-glow:hover::before {
+    opacity: 1;
+  }
+
+  /* Showcase-hero motion: blinking caret + a staggered entrance for the copy. */
+  .animate-caret {
+    animation: caret-blink 1s step-end infinite;
+  }
+  @keyframes caret-blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+  /* On-scroll reveal (see components/reveal.tsx). Direct children stagger. */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.6s cubic-bezier(0.2, 0.7, 0.3, 1),
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  [data-reveal][data-shown] {
+    opacity: 1;
+    transform: none;
+  }
+  [data-reveal][data-stagger] > * {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.55s cubic-bezier(0.2, 0.7, 0.3, 1),
+      transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  [data-reveal][data-stagger][data-shown] > * {
+    opacity: 1;
+    transform: none;
+  }
+  [data-reveal][data-stagger][data-shown] > *:nth-child(2) {
+    transition-delay: 0.08s;
+  }
+  [data-reveal][data-stagger][data-shown] > *:nth-child(3) {
+    transition-delay: 0.16s;
+  }
+  [data-reveal][data-stagger][data-shown] > *:nth-child(4) {
+    transition-delay: 0.24s;
+  }
+  [data-reveal][data-stagger][data-shown] > *:nth-child(5) {
+    transition-delay: 0.32s;
+  }
+  [data-reveal][data-stagger][data-shown] > *:nth-child(6) {
+    transition-delay: 0.4s;
+  }
+
+  .hero-in {
+    opacity: 0;
+    animation: hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+  }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-in {
+      opacity: 1;
+      animation: none;
+    }
+    .animate-caret {
+      animation: none;
+    }
+    [data-reveal],
+    [data-reveal] > * {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    .marquee,
+    .hero-zoom,
+    .scroll-bob {
+      animation: none;
+      transform: none;
+    }
+  }
+
+  /* Uppercase micro-label used for spec keys and section kickers. */
+  .micro {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /*
+    Horizontal card rail on phones. A cramped 1-col grid hides that there is
+    more to see; a cut-off next card is what tells you to swipe.
+  */
+  .rail {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+  }
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+  .rail > * {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+  @media (min-width: 640px) {
+    .rail {
+      display: grid;
+      overflow: visible;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+    .rail > * {
+      flex: initial;
+    }
+  }
+}
+
+/* Native <dialog> lightbox — showModal() gives focus trapping and Escape. */
+.lightbox {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
+  border: 0;
+  background: #0b1728f7;
+}
+.lightbox::backdrop {
+  background: #0b1728e8;
+}
+
+/* ---- Lenis smooth scroll (components/smooth-scroll.tsx) ---- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ---- Route-change fade (components/page-transition.tsx) ---- */
+.page-fade {
+  animation: page-fade 0.42s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---- Accent cursor (components/accent-cursor.tsx) ---- */
+.accent-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1.5px solid #ff6b1a;
+  pointer-events: none;
+  opacity: 1;
+  transition:
+    width 0.22s ease,
+    height 0.22s ease,
+    background-color 0.22s ease,
+    opacity 0.25s ease;
+  will-change: transform;
+}
+.accent-cursor[data-hot="true"] {
+  width: 46px;
+  height: 46px;
+  background: #ff6b1a1f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .page-fade {
+    animation: none;
+  }
+}

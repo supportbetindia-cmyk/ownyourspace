@@ -1,0 +1,29 @@
+.hero {
+  --hero-travel: 8%;
+}
+
+.imageLayer {
+  position: absolute;
+  inset: -12% 0;
+  pointer-events: none;
+  transform-origin: 68% 45%;
+}
+
+.cta:focus-visible {
+  outline: 2px solid #ffb58c;
+  outline-offset: 6px;
+}
+
+@media (max-width: 767px) {
+  .hero {
+    --hero-travel: 4%;
+  }
+}
+
+/* CSS also protects the first paint, before the client motion preference loads. */
+@media (prefers-reduced-motion: reduce) {
+  .hero [style] {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
